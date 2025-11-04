@@ -1,0 +1,38 @@
+# Dataset and column mapping
+dataset_path: "../dataset_genero_musical.xlsx"   # relative to scripts/train.py default working dir
+text_column: "musica"       # alternatives: "texto", "lyrics", "text"
+label_column: "genero"      # alternatives: "classe", "label", "category"
+
+# Preprocessing options
+lowercase: true
+strip_accents: "unicode"    # None | 'ascii' | 'unicode'
+remove_punctuation: false   # handled implicitly by vectorizers when analyzer='word'
+remove_stopwords: true      # aplica lista padrão PT-BR (pode sobrescrever via stopwords_path)
+lemmatize: false            # placeholder flag (spaCy/NLTK not installed by default)
+#stopwords_path: "./docs/stopwords_custom.txt"
+
+# Features
+use_tfidf: true
+ngram_range: [1, 2]
+max_features: 50000
+min_df: 2
+max_df: 0.9
+
+# Models to try
+models:
+  - "nb_multinomial"
+  - "logreg"
+  - "linear_svm"
+  - "nb_bernoulli"
+  - "random_forest"
+  # - "xgboost"  # habilite se tiver o pacote instalado
+
+# Validation
+test_size: 0.2
+cv_folds: 5
+random_state: 42
+
+# Export
+export_dir: "../artifacts"
+export_name: "lyrics_cls"
+save_onnx: false   # ONNX disabled by default for simplicity
